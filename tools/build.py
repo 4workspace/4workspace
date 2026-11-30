@@ -12,6 +12,7 @@ Content lives in the CONTENT section below; edit it and re-run the script.
 """
 from __future__ import annotations
 
+import base64
 import io
 import pathlib
 import urllib.request
@@ -36,6 +37,18 @@ TAGLINE = "Firmware, PCBs and the software that drives them."
 KEYWORDS = ["STM32", "ESP32", "C/C++", "KiCad", "Qt"]
 LINKEDIN = "https://www.linkedin.com/in/acetin7/"
 GITHUB_USER = "4workspace"
+PORTFOLIO = "https://4workspace.github.io"
+
+# Wide card at the top of the open-source section (photo is embedded into the SVG)
+FEATURED = {
+    "title": "Self-Balancing Robot with Camera Gimbal",
+    "desc": "Balance control for a two-wheeled robot, built up from first principles in Python, "
+            "ROS 2 and Gazebo, then carried over to a LimX TRON1 that keeps a 3-axis camera gimbal "
+            "on target while it balances.",
+    "tags": ["ROS 2", "Gazebo", "LQR", "EKF", "Python"],
+    "image": "tools/media/tron1-featured.jpg",
+    "repo": "self-balance-robot",
+}
 
 ABOUT = (
     "Embedded software engineer with 5+ years of experience on medical, defense and industrial "
@@ -322,6 +335,7 @@ ICONS = {
     "braces": "M8.5 4C6.5 4 6 5 6 6.5v3C6 10.8 5.2 12 4 12c1.2 0 2 1.2 2 2.5v3C6 19 6.5 20 8.5 20"
               "M15.5 4c2 0 2.5 1 2.5 2.5v3c0 1.3.8 2.5 2 2.5-1.2 0-2 1.2-2 2.5v3c0 1.5-.5 2.5-2.5 2.5",
     "arrow": "M7 17L17 7M8.5 7H17v8.5",
+    "grid": "M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z",
     "lock": "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3",
 }
 
@@ -595,15 +609,55 @@ def card(t, F, icon, title, desc, dot, tags, side: str) -> Canvas:
     return c
 
 
-def button(t, F) -> Canvas:
-    label, H, size = "Connect on LinkedIn", 46, 14.5
+def featured(t, F) -> Canvas:
+    """Wide card for the featured project, with an embedded photo on the right."""
+    W, H, pad = 840, 300, 28
+    iw, ih = 300, 260
+    ix, iy = W - 20 - iw, 20
+    c = Canvas(W, H, f"{FEATURED['title']} — {FEATURED['desc']}")
+    data = base64.b64encode((ROOT / FEATURED["image"]).read_bytes()).decode()
+    c.defs.append(f'<clipPath id="ph"><rect x="{ix}" y="{iy}" width="{iw}" height="{ih}" rx="10"/></clipPath>')
+    c.add(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" fill="{t.surface}" stroke="{t.stroke}"/>')
+    c.add(f'<image href="data:image/jpeg;base64,{data}" x="{ix}" y="{iy}" width="{iw}" height="{ih}" '
+          f'preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/>')
+    c.add(f'<rect x="{ix + .5}" y="{iy + .5}" width="{iw - 1}" height="{ih - 1}" rx="10" fill="none" '
+          f'stroke="{t.stroke}"/>')
+    tw = ix - 2 * pad
+    c.text("FEATURED PROJECT", pad, 52, F.mono_med, 11.5, t.accent, tracking=2)
+    y = 88
+    for line in wrap(F.display_semibold, FEATURED["title"], 22, tw):
+        c.text(line, pad, y, F.display_semibold, 22, t.text, tracking=-0.3)
+        y += 28
+    y += 4
+    for line in wrap(F.regular, FEATURED["desc"], 13.5, tw)[:4]:
+        c.text(line, pad, y, F.regular, 13.5, t.muted)
+        y += 20
+    x, cy = pad, H - 82
+    for tag in FEATURED["tags"]:
+        w = F.mono.width(tag, 11.5) + 18
+        c.add(f'<rect x="{f(x + .5)}" y="{cy + .5}" width="{f(w - 1)}" height="25" rx="6" fill="{t.surface2}" '
+              f'stroke="{t.stroke}"/>')
+        c.text(tag, x + 9, cy + 17, F.mono, 11.5, t.muted)
+        x += w + 6
+    lw = c.text("View repository", pad, H - 30, F.medium, 13.5, t.accent)
+    c.icon("arrow", pad + lw + 6, H - 43, 14, t.accent, 1.6)
+    return c
+
+
+def button(t, F, kind: str = "linkedin") -> Canvas:
+    label = {"linkedin": "Connect on LinkedIn", "portfolio": "View portfolio"}[kind]
+    H, size = 46, 14.5
     lw = F.medium.width(label, size)
     W = 16 + 24 + 12 + lw + 14 + 14 + 18
-    c = Canvas(W, H, "Connect on LinkedIn")
+    c = Canvas(W, H, label)
     c.add(f'<rect x=".5" y=".5" width="{f(W - 1)}" height="{H - 1}" rx="{(H - 1) / 2}" fill="{t.surface}" '
           f'stroke="{t.stroke2}"/>')
-    c.add(f'<rect x="16" y="11" width="24" height="24" rx="5" fill="#0a66c2"/>')
-    c.text("in", 28.5, 28.3, F.display_bold, 14.5, "#ffffff", anchor="middle")
+    if kind == "linkedin":
+        c.add('<rect x="16" y="11" width="24" height="24" rx="5" fill="#0a66c2"/>')
+        c.text("in", 28.5, 28.3, F.display_bold, 14.5, "#ffffff", anchor="middle")
+    else:
+        c.add(f'<rect x="16" y="11" width="24" height="24" rx="6" fill="{t.accent}"/>')
+        c.icon("grid", 20, 15, 16, t.surface, 1.8)
     c.text(label, 52, 28.2, F.medium, size, t.text)
     c.icon("arrow", 52 + lw + 12, 16, 14, t.faint, 1.6)
     return c
@@ -643,6 +697,8 @@ def readme(sections: dict) -> str:
         pic("work", "Selected work: " + "; ".join(f"{ti} — {de}" for _, ti, _, de in WORK), "100%"),
         "<br>",
         title("projects"),
+        f'<a href="https://github.com/{GITHUB_USER}/{FEATURED["repo"]}">'
+        f'{pic("featured", FEATURED["title"] + " — " + FEATURED["desc"], "100%")}</a>',
     ]
     for i in range(0, len(PROJECTS), 2):
         cells = []
@@ -654,7 +710,8 @@ def readme(sections: dict) -> str:
     parts += [
         "<br>",
         title("contact"),
-        f'<a href="{LINKEDIN}">{pic("linkedin", "Connect on LinkedIn")}</a>',
+        f'<a href="{LINKEDIN}">{pic("linkedin", "Connect on LinkedIn")}</a>&nbsp;&nbsp;'
+        f'<a href="{PORTFOLIO}">{pic("portfolio", "View portfolio")}</a>',
     ]
     return "\n\n".join(parts) + "\n"
 
@@ -686,7 +743,9 @@ def main() -> None:
             "experience": experience(t, F),
             "stack": stack(t, F),
             "work": work(t, F),
-            "linkedin": button(t, F),
+            "linkedin": button(t, F, "linkedin"),
+            "portfolio": button(t, F, "portfolio"),
+            "featured": featured(t, F),
         }
         for key, (idx, title, note) in sections.items():
             out[f"title-{key}"] = section(t, F, idx, title, note)
