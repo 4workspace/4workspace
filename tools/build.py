@@ -38,26 +38,64 @@ LINKEDIN = "https://www.linkedin.com/in/acetin7/"
 GITHUB_USER = "4workspace"
 
 ABOUT = (
-    "I'm an embedded software engineer with a degree in Electrical & Electronics Engineering "
-    "from Erciyes University (2020). I work across the whole device: firmware on STM32 and "
-    "ESP32, the PCB it runs on, and the desktop or touch-screen software that controls it."
+    "Embedded software engineer with 5+ years of experience on medical, defense and industrial "
+    "automation products, and a B.Sc. in Electrical & Electronics Engineering from Erciyes "
+    "University (2020). I work on C/C++ firmware, motion control, PLC programming and "
+    "hardware–software integration, with a focus on software development, system integration "
+    "and verification."
 )
 FOCUS = [
-    ("Firmware", "STM32 HAL drivers, interrupt-driven UART, AT-command and Modbus RTU protocols"),
-    ("Hardware", "schematic capture and PCB layout in KiCad and Altium, designed for automated assembly"),
-    ("Device software", "Qt/C++, Python and Electron/React tools that talk to hardware over serial"),
+    ("Firmware", "STM32 (Cortex-M0 / M4 / M33) and ESP32: peripheral drivers, bootloaders and "
+                 "firmware updates, RTOS, real-time and low-power optimisation"),
+    ("Motion control", "servo systems with resolver, SSI and encoder feedback: speed, position, "
+                       "acceleration and braking control with safe motion limits"),
+    ("Industrial communication", "EtherCAT, CiA 402, Modbus TCP, TCP/IP and RS-485; PLC logic in "
+                                 "Structured Text and FBD"),
+    ("HMI & verification", "Qt/QML on embedded Linux, Nextion HMIs, Python test automation, "
+                           "digital twin and HIL testing"),
 ]
 
 # (category key, label, [chips]) - chips ending in "*" are highlighted
 STACK = [
-    ("fw", "Firmware", ["C*", "C++*", "STM32 HAL*", "ARM Cortex-M", "ESP32", "Arduino",
-                        "STM32CubeIDE", "STM32CubeMX"]),
-    ("io", "Interfaces", ["UART*", "Modbus RTU*", "LoRa P2P", "AT commands", "TCP/IP",
-                          "WebSocket", "USB-serial (FTDI)"]),
-    ("hw", "Hardware", ["KiCad*", "Altium Designer*", "PCB layout", "DFM & PCBA",
-                        "Siemens TIA Portal", "Factory I/O"]),
-    ("sw", "Software", ["Python*", "Qt / QML*", "PyQt5", "TypeScript", "React", "Electron",
-                        "Node.js", "Docker", "Git"]),
+    ("fw", "Firmware", ["C*", "C++*", "STM32*", "ARM Cortex-M", "ESP32", "RTOS", "Bootloader",
+                        "Peripheral drivers", "Low-power"]),
+    ("io", "Communication", ["EtherCAT*", "CiA 402*", "Modbus TCP*", "TCP/IP", "RS-485", "UART",
+                             "I2C", "SPI", "BLE", "RFID"]),
+    ("hw", "Control & hardware", ["Motion control*", "Servo drives", "Resolver", "SSI", "Encoder",
+                                  "PLC · ST / FBD", "Digital twin", "HIL", "KiCad*"]),
+    ("sw", "Software & tools", ["Qt / QML*", "Python*", "Java", "Embedded Linux", "Cross-compilation",
+                                "Test automation", "Nextion HMI", "Firebase", "Git"]),
+]
+
+# (date range, is current, organisation, role, sector, description)
+EXPERIENCE = [
+    (("APR 2026", "PRESENT"), True, "Digitest Savunma ve Havacılık", "Embedded Software Engineer · R&D",
+     "DEFENSE & AEROSPACE",
+     "Motion control for servo systems with resolver, SSI and encoder feedback: speed, position, "
+     "acceleration and braking control, safe motion limits and seamless switching between control "
+     "modes. EtherCAT / CiA 402 and Modbus TCP integration with PLCs and servo drives, modular PLC "
+     "logic and state machines in ST and FBD, digital-twin and HIL testing, and Python test automation."),
+    (("AUG 2025", "SEP 2026"), False, "Freelance", "Embedded Software Consultant · Part-time",
+     "FOOD INDUSTRY",
+     "Embedded software consulting for food-industry clients."),
+    (("AUG 2024", "AUG 2025"), False, "KTS Ltd", "Embedded Software Engineer",
+     "AUTOMOTIVE",
+     "C/C++ software on embedded Linux and Qt/QML HMIs cross-compiled for several target boards. "
+     "ESP32 firmware with UART, I2C and SPI peripherals, Nextion display HMIs and "
+     "Firebase-connected devices."),
+    (("JAN 2024", "AUG 2024"), False, "Proted", "Embedded Software Engineer",
+     "MEDICAL · REHABILITATION",
+     "STM32 firmware on Cortex-M0, M4 and M33: BLE connectivity, IMU sensor processing, bootloader "
+     "architecture and firmware updates, ADC / PWM / DMA / timer / encoder drivers, and real-time, "
+     "low-power optimisation."),
+    (("JUL 2021", "DEC 2023"), False, "Private-sector R&D", "Embedded Systems Engineer",
+     "DEFENSE · INDUSTRIAL · MEDICAL",
+     "Hardware and firmware for defense, industrial and medical products: driver and application "
+     "layers over PWM, ADC, DAC, timers, DMA, interrupts and I2C / SPI / UART / RS-485; RF units, "
+     "motor control and portable power systems; debugging and revising existing firmware."),
+    (("2016", "2020"), False, "Erciyes University", "B.Sc. Electrical & Electronics Engineering",
+     "EDUCATION",
+     "Graduation project: design and embedded firmware of an electroporation device."),
 ]
 
 # Private/professional work: described, never linked.
@@ -65,10 +103,6 @@ WORK = [
     ("radio", "LoRa P2P driver for STM32", "C · STM32F407 · LoRa",
      "HAL-based AT-command library for RAK3172 / RAK3272S modules: interrupt-driven UART "
      "parsing, P2P radio configuration, continuous RX and hex payload TX, plus a Python test tool."),
-    ("screen", "Touch-screen control software for medical-aesthetic devices",
-     "TypeScript · Electron · Modbus",
-     "Kiosk interfaces for a 1600 W diode laser and a plasma device: React + TypeScript, "
-     "packaged with Electron and talking to the device controller over serial and Modbus RTU."),
     ("air", "Air quality monitor PCB", "KiCad · DFM · PCBA",
      "Sensor board designed in KiCad and laid out single-sided so the whole board can be "
      "assembled by the fab, with no hand soldering."),
@@ -81,29 +115,21 @@ WORK = [
 # (icon, title, description, language dot colour, tags, repository)
 PROJECTS = [
     ("chip", "Electroporation Pulse Generator",
-     "STM32F4 firmware for a gene-transfer device: MOSFET-switched outputs with three "
-     "voltage levels and adjustable pulse count and width.",
+     "Graduation project: STM32F4 firmware for a gene-transfer device with MOSFET-switched "
+     "outputs, three voltage levels and adjustable pulse count and width.",
      "#555555", "C · STM32F4 · StdPeriph", "Electroporation_device_design-Updated-"),
-    ("drone", "Flight Control Board",
-     "Flight-controller development board: schematic, custom symbol and footprint "
-     "libraries, and PCB layout in Altium Designer.",
-     "#a97bff", "Altium Designer · PCB", "Altium-Flight_control_board"),
-    ("window", "Qt Motor Control Panel",
-     "Qt/C++ desktop panel that finds an FTDI adapter by VID/PID and drives motor "
+    ("window", "Qt Motor Controller",
+     "Qt/C++ desktop app that finds an FTDI adapter by VID/PID and drives motor "
      "direction and speed over UART from a worker thread.",
      "#f34b7d", "C++ · Qt · QSerialPort", "Qt_examples"),
-    ("factory", "PLC Lift Automation",
-     "Siemens PLC program that lifts MDF panels and feeds each one to whichever of two "
-     "CNC machines is free, verified in a Factory I/O simulation.",
-     "#0ea5e9", "TIA Portal · PLC · Factory I/O", "TIA_Portal_ROBIN_LIFT_PROJECT"),
-    ("bolt", "LM2596 Buck Converter",
-     "Step-down DC-DC regulator board built around the LM2596: schematic, PCB layout "
-     "and Gerber files ready for fabrication.",
-     "#a97bff", "Altium Designer · Power", "Altium_LM2596"),
     ("network", "TCP/IP Client & Server",
      "Winsock TCP server and client in C++ that walk through every step of a "
      "connection: socket, bind, listen, accept, send and receive.",
      "#f34b7d", "C++ · Winsock · TCP/IP", "TCP-IP"),
+    ("braces", "Modern C++ Threads",
+     "Focused std::thread examples: launching threads, running work in parallel, and "
+     "passing callables and arguments by reference.",
+     "#f34b7d", "C++ · std::thread", "Modern-Cpp"),
 ]
 
 # --------------------------------------------------------------------------- #
@@ -293,6 +319,8 @@ ICONS = {
     "factory": "M3 20.5h18M4 20.5v-9l5 3v-3l5 3V5.5h5v15M16.5 9h.01",
     "bolt": "M13.5 3L5 13.5h6.5L10.5 21 19 10.5h-6.5z",
     "network": "M9 3.5h6v5H9zM3 15.5h6v5H3zM15 15.5h6v5h-6zM12 8.5v3.5M6 15.5V12h12v3.5",
+    "braces": "M8.5 4C6.5 4 6 5 6 6.5v3C6 10.8 5.2 12 4 12c1.2 0 2 1.2 2 2.5v3C6 19 6.5 20 8.5 20"
+              "M15.5 4c2 0 2.5 1 2.5 2.5v3c0 1.3.8 2.5 2 2.5-1.2 0-2 1.2-2 2.5v3c0 1.5-.5 2.5-2.5 2.5",
     "arrow": "M7 17L17 7M8.5 7H17v8.5",
     "lock": "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3",
 }
@@ -481,6 +509,43 @@ def stack(t, F) -> Canvas:
     return c
 
 
+def experience(t, F) -> Canvas:
+    W, pad, rail_x, text_x = 840, 24, 160, 186
+    dsize, lh = 13, 19.5
+    rows, y = [], 8
+    for dates, current, org, role, sector, desc in EXPERIENCE:
+        lines = wrap(F.regular, desc, dsize, W - text_x - pad)
+        h = 70 + (len(lines) - 1) * lh + 24
+        rows.append((dates, current, org, role, sector, lines, y, h))
+        y += h
+    H = y + 8
+    c = Canvas(W, H, "Experience: " + "; ".join(
+        f"{role}, {org} ({d[0].title()} – {d[1].title()}): {desc}"
+        for d, _, org, role, _, desc in EXPERIENCE))
+    c.add(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" fill="{t.surface}" stroke="{t.stroke}"/>')
+    dot_y = [ry + 25 for *_, ry, _ in rows]
+    c.add(f'<path d="M{rail_x} {f(dot_y[0])}V{f(dot_y[-1])}" stroke="{t.stroke2}" stroke-width="1.5"/>')
+    for i, (dates, current, org, role, sector, lines, ry, rh) in enumerate(rows):
+        if i:
+            c.add(f'<path d="M{text_x} {f(ry)}H{W - pad}" stroke="{t.stroke}"/>')
+        dy = dot_y[i]
+        if current:
+            c.add(f'<circle cx="{rail_x}" cy="{f(dy)}" r="9" fill="{t.accent}" fill-opacity=".16"/>'
+                  f'<circle cx="{rail_x}" cy="{f(dy)}" r="4.5" fill="{t.accent}"/>')
+        else:
+            c.add(f'<circle cx="{rail_x}" cy="{f(dy)}" r="4.5" fill="{t.surface}" stroke="{t.faint}" '
+                  f'stroke-width="1.5"/>')
+        dcol = t.accent if current else t.faint
+        c.text(dates[0], pad, ry + 29, F.mono_med, 11.5, t.muted if not current else t.accent, tracking=0.8)
+        c.text(dates[1], pad, ry + 46, F.mono, 11.5, dcol, tracking=0.8)
+        c.text(org, text_x, ry + 30, F.semibold, 15.5, t.text, tracking=-0.1)
+        c.text(sector, W - pad, ry + 29, F.mono, 10.5, t.faint, anchor="end", tracking=1)
+        c.text(role, text_x, ry + 50, F.medium, 13, t.muted)
+        for j, line in enumerate(lines):
+            c.text(line, text_x, ry + 70 + j * lh, F.regular, dsize, t.muted)
+    return c
+
+
 def work(t, F) -> Canvas:
     W, pad, text_x = 840, 24, 84
     tsize, dsize, lh = 15.5, 13.5, 20
@@ -491,7 +556,7 @@ def work(t, F) -> Canvas:
         rows.append((icon, title, tags, lines, y, h))
         y += h
     H = y + 6
-    c = Canvas(W, H, "Recent work (private repositories): " + "; ".join(
+    c = Canvas(W, H, "Selected work (private repositories): " + "; ".join(
         f"{title} — {desc}" for _, title, _, desc in WORK))
     c.add(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" fill="{t.surface}" stroke="{t.stroke}"/>')
     for i, (icon, title, tags, lines, ry, rh) in enumerate(rows):
@@ -565,12 +630,17 @@ def readme(sections: dict) -> str:
         ABOUT,
         "\n".join(f"- **{k}** — {v}" for k, v in FOCUS),
         "<br>",
+        title("experience"),
+        pic("experience", "Experience: " + "; ".join(
+            f"{role}, {org} ({d[0].title()} – {d[1].title()})"
+            for d, _, org, role, _, _ in EXPERIENCE), "100%"),
+        "<br>",
         title("toolbox"),
         pic("stack", "Toolbox: " + "; ".join(
             f"{label}: {', '.join(ch.rstrip('*') for ch in chips)}" for _, label, chips in STACK), "100%"),
         "<br>",
         title("work"),
-        pic("work", "Recent work: " + "; ".join(f"{ti} — {de}" for _, ti, _, de in WORK), "100%"),
+        pic("work", "Selected work: " + "; ".join(f"{ti} — {de}" for _, ti, _, de in WORK), "100%"),
         "<br>",
         title("projects"),
     ]
@@ -604,14 +674,16 @@ def main() -> None:
         stale.unlink()
     sections = {
         "about": ("01", "About", None),
-        "toolbox": ("02", "Toolbox", None),
-        "work": ("03", "Recent work", "private repositories"),
-        "projects": ("04", "Open-source projects", None),
-        "contact": ("05", "Get in touch", None),
+        "experience": ("02", "Experience", None),
+        "toolbox": ("03", "Toolbox", None),
+        "work": ("04", "Selected work", "private repositories"),
+        "projects": ("05", "Open-source projects", None),
+        "contact": ("06", "Get in touch", None),
     }
     for mode, t in THEMES.items():
         out = {
             "header": banner(t, F),
+            "experience": experience(t, F),
             "stack": stack(t, F),
             "work": work(t, F),
             "linkedin": button(t, F),
